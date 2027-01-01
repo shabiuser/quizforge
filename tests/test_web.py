@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import importlib
 import io
 import os
 import sys
@@ -127,8 +128,13 @@ class TestWebApp(unittest.TestCase):
         self.assertEqual(sanitize_stem("../../计组题库 (1).doc"), "计组题库_1")
 
     def test_temp_dir_cleaned_after_convert(self) -> None:
+        # Use import_module so quizforge.web.__init__.app (FastAPI instance) does not
+        # shadow the submodule during mock lookup on Python 3.10.
+        web_app_module = importlib.import_module("quizforge.web.app")
         with self.sample.open("rb") as fh:
-            with mock.patch("quizforge.web.app.shutil.rmtree", wraps=__import__("shutil").rmtree) as spy:
+            with mock.patch.object(
+                web_app_module.shutil, "rmtree", wraps=web_app_module.shutil.rmtree
+            ) as spy:
                 resp = self.client.post(
                     "/api/convert",
                     files={"file": ("cleanup.doc", fh, "application/msword")},
