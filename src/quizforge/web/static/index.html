@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>QuizForge — 伪 .doc / 乱格式 HTML 题库修复与转换器</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <header class="hero">
+    <div class="container hero-inner">
+      <div class="brand">
+        <span class="logo">QF</span>
+        <div>
+          <h1>QuizForge</h1>
+          <p class="subtitle">一键修复教学平台导出的伪 <code>.doc</code> / 乱格式 HTML 题库，输出 PDF、DOCX、Markdown、Anki 与 JSON</p>
+        </div>
+      </div>
+      <a class="docs-link" href="/docs" target="_blank" rel="noopener">API 文档</a>
+    </div>
+  </header>
+
+  <main class="container main-grid">
+    <section class="card upload-card">
+      <h2>1. 上传题库文件</h2>
+      <div id="dropzone" class="dropzone" tabindex="0" role="button" aria-label="拖拽或点击上传题库文件">
+        <input id="fileInput" type="file" accept=".doc,.docx,.html,.htm,.mht,.mhtml,.txt,.json" hidden />
+        <p class="drop-title">拖拽文件到此处，或 <span class="link-text">点击选择</span></p>
+        <p class="drop-hint">支持伪 .doc（OLE2 内嵌 HTML）、.docx、.html、.mht、.txt、.json（单文件最大 10 MB）</p>
+        <p id="selectedFile" class="selected-file hidden"></p>
+      </div>
+
+      <h2>2. 选择导出格式</h2>
+      <div class="format-grid">
+        <label class="format-item"><input type="checkbox" name="fmt" value="pdf" checked /> <span><strong>PDF</strong> 排版打印</span></label>
+        <label class="format-item"><input type="checkbox" name="fmt" value="docx" checked /> <span><strong>DOCX</strong> Word 文档</span></label>
+        <label class="format-item"><input type="checkbox" name="fmt" value="md" checked /> <span><strong>Markdown</strong> Obsidian/GitHub</span></label>
+        <label class="format-item"><input type="checkbox" name="fmt" value="anki" checked /> <span><strong>Anki</strong> .apkg 牌组</span></label>
+        <label class="format-item"><input type="checkbox" name="fmt" value="anki-csv" /> <span><strong>Anki CSV</strong> 表格导入</span></label>
+        <label class="format-item"><input type="checkbox" name="fmt" value="json" checked /> <span><strong>JSON</strong> 中间结构 IR</span></label>
+      </div>
+
+      <div class="field-row">
+        <label for="deckName">Anki 牌组名称（可选）</label>
+        <input id="deckName" type="text" placeholder="留空则默认使用题库标题" maxlength="80" />
+      </div>
+
+      <div class="actions">
+        <button id="convertBtn" class="btn btn-primary" type="button" disabled>转换并下载</button>
+        <button id="resetBtn" class="btn btn-ghost" type="button" disabled>重置</button>
+      </div>
+
+      <div id="statusBox" class="status-box hidden" role="status" aria-live="polite"></div>
+    </section>
+
+    <section class="card preview-card">
+      <div class="preview-header">
+        <h2>3. 解析预览</h2>
+        <span id="previewBadge" class="badge hidden"></span>
+      </div>
+
+      <div id="previewEmpty" class="preview-empty">
+        <p>上传题库文件后，这里会实时展示探测到的真实格式、编码、大题分区与题干预览。</p>
+      </div>
+
+      <div id="previewContent" class="hidden">
+        <div class="meta-bar">
+          <div><span class="meta-label">题库标题</span><strong id="metaTitle">—</strong></div>
+          <div><span class="meta-label">真实格式</span><strong id="metaFormat">—</strong></div>
+          <div><span class="meta-label">识别编码</span><strong id="metaEncoding">—</strong></div>
+          <div><span class="meta-label">解析题数</span><strong id="metaTotal">0</strong></div>
+        </div>
+
+        <div id="sectionChips" class="chip-row"></div>
+        <div id="questionList" class="question-list"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer container">
+    <span>QuizForge · 无状态内存解析 + 请求结束后自动清理临时目录</span>
+    <span id="healthStatus">服务检测中…</span>
+  </footer>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+services:
+  quizforge-web:
+    build: .
+    container_name: quizforge-web
+    ports:
+      - "8000:8000"
+    environment:
+      - PORT=8000
+      - QUIZFORGE_MAX_UPLOAD_MB=10
+    restart: unless-stopped
