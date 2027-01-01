@@ -1,8 +1,14 @@
 # quizforge：学习通严父
 
+[![CI](https://github.com/shabiuser/quizforge/actions/workflows/ci.yml/badge.svg)](https://github.com/shabiuser/quizforge/actions/workflows/ci.yml)
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-Render-46E3B7?logo=render&logoColor=white)](https://quizforge-4azo.onrender.com)
+
 **学习通严父——专治教学平台伪 `.doc` / 乱码 HTML 题库的修复与多格式转换工具（PDF / DOCX / Markdown / Anki / JSON，支持 CLI 与 FastAPI Web 部署）。**
 
-现已完成 **Phase 2（Web 版与工程化）**：在保留全部 CLI 功能的前提下，新增解耦的 **FastAPI 后端**、零构建原生 HTML/CSS/JS 前端、Docker 镜像与 GitHub Actions CI，可直接零成本部署至公网。
+> **在线演示（Render Free）**：<https://quizforge-4azo.onrender.com> · [API 文档 (`/docs`)](https://quizforge-4azo.onrender.com/docs) · [健康检查 (`/health`)](https://quizforge-4azo.onrender.com/health)
+> （免费实例空闲 15 分钟后会自动休眠，首次访问冷启动约 1 分钟。）
+
+现已完成 **Phase 2（Web 版与工程化）**：在保留全部 CLI 功能的前提下，新增解耦的 **FastAPI 后端**、零构建原生 HTML/CSS/JS 前端、Docker 镜像与 GitHub Actions CI，已部署至公网。
 
 ## 为什么需要 QuizForge？
 
